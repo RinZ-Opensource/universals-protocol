@@ -1,0 +1,21 @@
+{
+  "name": "@universals/protocol",
+  "version": "0.1.0",
+  "description": "Language-neutral golden vectors for the Universals relay wire and session cryptography.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RinZ-Opensource/universals-protocol.git"
+  },
+  "type": "module",
+  "exports": {
+    "./vectors/crypto": "./vectors/crypto/crypto_vectors.json",
+    "./vectors/relay-messages": "./vectors/proto/relay_messages.json",
+    "./vectors/relay-ticket-v3": "./vectors/proto/relay_ticket_v3.json"
+  },
+  "files": [
+    "vectors",
+    "README.md",
+    "LICENSE-APACHE"
+  ]
+}

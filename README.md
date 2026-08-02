@@ -15,7 +15,13 @@ inside any one of them.
 | `rust/universals-proto` | Serde wire types, capability tickets, admission, ID validators, optional NDJSON framing |
 | `rust/universals-crypto` | Identity, handshake signing, X25519 agreement, sealed messages |
 | `vectors/` | Language-neutral golden vectors — **authoritative** |
-| `ts/` | TypeScript port (not yet populated) |
+| `package.json` | Exposes the vectors to TypeScript consumers as `@universals/protocol` |
+
+A TypeScript port of the wire *types* is not here yet. It is deliberately
+deferred: `RelayDataMessage` is still typed in terms of the device vocabulary
+described under "Provisional surface" below, and porting types that are
+scheduled to change would create a third copy to keep in step. The vectors do
+not have that problem, so they ship now.
 
 ## Vectors are the contract
 
@@ -31,6 +37,24 @@ this repository to read:
 - `universals_proto::RELAY_MESSAGE_VECTORS_JSON`
 - `universals_proto::RELAY_TICKET_V3_VECTORS_JSON`
 - `universals_crypto::CRYPTO_VECTORS_JSON`
+
+TypeScript consumers get the same bytes from the package rather than keeping a
+copy of their own:
+
+```ts
+import cryptoVectors from "@universals/protocol/vectors/crypto";
+import relayMessages from "@universals/protocol/vectors/relay-messages";
+import relayTicketV3 from "@universals/protocol/vectors/relay-ticket-v3";
+```
+
+Install it straight from this repository — it is not on a registry:
+
+```text
+npm install github:RinZ-Opensource/universals-protocol
+```
+
+A consumer that vendors its own copy instead has nothing enforcing agreement,
+and the copies drift silently the first time a vector changes.
 
 ## Provenance
 
