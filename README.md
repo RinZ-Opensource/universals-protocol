@@ -24,6 +24,14 @@ those files through `include_str!` and every other port must validate against
 the same bytes. A change that updates a Rust type without updating the vectors,
 or that updates the vectors without re-checking every port, is a break.
 
+The crates re-export the vector bytes so a consumer never has to reach across
+the filesystem for them — a consumer pinned to a Git revision has no checkout of
+this repository to read:
+
+- `universals_proto::RELAY_MESSAGE_VECTORS_JSON`
+- `universals_proto::RELAY_TICKET_V3_VECTORS_JSON`
+- `universals_crypto::CRYPTO_VECTORS_JSON`
+
 ## Provenance
 
 Both crates were extracted from the `UniversalsIO` repository, which is being

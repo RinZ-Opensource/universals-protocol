@@ -20,6 +20,12 @@ use ring::signature::{
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
+/// The language-neutral golden vectors for the session cryptography.
+///
+/// Exposed for the same reason as the wire vectors: a consumer pinned to a Git
+/// revision has no sibling checkout to read them from.
+pub const CRYPTO_VECTORS_JSON: &str = include_str!("../../../vectors/crypto/crypto_vectors.json");
+
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 pub enum IdentityAlgorithm {
     Ed25519,
@@ -351,7 +357,7 @@ mod conformance {
         CryptoSuite, IdentityAlgorithm, PeerIdentity, PresharedCryptoProvider, SessionParameters,
     };
 
-    const VECTORS: &str = include_str!("../../../vectors/crypto/crypto_vectors.json");
+    const VECTORS: &str = crate::CRYPTO_VECTORS_JSON;
 
     struct Len32;
     impl KeyType for Len32 {

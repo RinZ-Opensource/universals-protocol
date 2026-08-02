@@ -40,6 +40,18 @@ use thiserror::Error;
 #[cfg(feature = "framing")]
 use tokio::io::{AsyncBufReadExt, AsyncWrite, AsyncWriteExt, BufReader};
 
+/// The language-neutral golden vectors for the relay message wire.
+///
+/// Exposed so a consumer validates against the same bytes this crate does,
+/// rather than reaching across the filesystem for `vectors/`. A consumer
+/// pinned to a Git revision has no sibling checkout to read.
+pub const RELAY_MESSAGE_VECTORS_JSON: &str =
+    include_str!("../../../vectors/proto/relay_messages.json");
+
+/// The language-neutral golden vectors for the v3 capability ticket.
+pub const RELAY_TICKET_V3_VECTORS_JSON: &str =
+    include_str!("../../../vectors/proto/relay_ticket_v3.json");
+
 pub const DLL_PIPE_NAME: &str = "usio-agent";
 pub const READERD_PIPE_NAME: &str = "usio-readerd";
 pub const CONTROLLER_PIPE_NAME: &str = "usio-controller";
@@ -1405,8 +1417,7 @@ pub fn expect_version(response: &DllResponse) -> Result<Version> {
 mod tests {
     use super::*;
 
-    const RELAY_TICKET_V3_VECTOR: &str =
-        include_str!("../../../vectors/proto/relay_ticket_v3.json");
+    const RELAY_TICKET_V3_VECTOR: &str = RELAY_TICKET_V3_VECTORS_JSON;
 
     fn opaque_id(prefix: &str, fill: char) -> String {
         format!("{prefix}{}A", fill.to_string().repeat(21))
@@ -1868,7 +1879,7 @@ mod tests {
     /// its typed message and re-serialize to a byte-identical JSON value (order
     /// aside). Link's TS port validates against the same fixture, so any drift in
     /// the wire shape breaks this test. The fixture is the source of truth.
-    const RELAY_VECTORS: &str = include_str!("../../../vectors/proto/relay_messages.json");
+    const RELAY_VECTORS: &str = RELAY_MESSAGE_VECTORS_JSON;
 
     fn assert_roundtrip<T>(section: &serde_json::Value, name: &str)
     where
