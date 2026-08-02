@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "_note": "Cross-language wire conformance vectors. Rust round-trips each entry via serde; Link's TS port must produce/accept byte-identical JSON. Vec<u8> fields serialize as arrays of bytes. Enums are externally tagged.",
+  "client_messages": {
+    "Hello": {
+      "Hello": {
+        "device_id": "agent-1",
+        "display_name": "Agent One",
+        "peer_role": "agent",
+        "supported_versions": {
+          "min": { "major": 1, "minor": 0 },
+          "max": { "major": 1, "minor": 2 }
+        },
+        "preferred_peer_device_id": null
+      }
+    },
+    "PairRequest": {
+      "PairRequest": { "peer_device_id": "client-1" }
+    },
+    "KeepAlive": {
+      "KeepAlive": { "session_id": "sess-1" }
+    },
+    "Disconnect": {
+      "Disconnect": { "session_id": "sess-1", "reason": "client requested" }
+    },
+    "Handshake": {
+      "Handshake": {
+        "handshake": {
+          "session_id": "sess-1",
+          "sender_device_id": "agent-1",
+          "sender_peer_role": "agent",
+          "identity_public_key": [1, 2, 3],
+          "ephemeral_public_key": [4, 5, 6],
+          "binding_token": "invite-token",
+          "relationship_grant": {
+            "trust_mode": "resident",
+            "permissions": { "public_admin": "granted" }
+          },
+          "signature": [9, 9, 9, 9],
+          "sent_at_ms": 1000
+        }
+      }
+    },
+    "EncryptedPayload": {
+      "EncryptedPayload": {
+        "payload": {
+          "session_id": "sess-1",
+          "key_id": "psk:sess-1:initial",
+          "counter": 7,
+          "nonce": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "ciphertext": [200, 201, 202, 203],
+          "aad_context": "usio-relay-e2ee-v1",
+          "sent_at_ms": 2000
+        }
+      }
+    },
+    "QueryStatus": "QueryStatus",
+    "SetBindingOffer": {
+      "SetBindingOffer": { "offer": null }
+    }
+  },
+  "server_messages": {
+    "HelloAck": {
+      "HelloAck": {
+        "negotiated_version": { "major": 1, "minor": 1 },
+        "snapshot": {
+          "current_peer": {
+            "device_id": "client-1",
+            "display_name": "Client One",
+            "peer_role": "client",
+            "connected_at_ms": 100,
+            "last_seen_ms": 200
+          },
+          "connected_devices": [
+            {
+              "device_id": "client-1",
+              "display_name": "Client One",
+              "peer_role": "client",
+              "connected_at_ms": 100,
+              "last_seen_ms": 200
+            }
+          ],
+          "sessions": [
+            {
+              "session_id": "sess-1",
+              "initiator_device_id": "agent-1",
+              "responder_device_id": "client-1",
+              "established_at_ms": 100,
+              "last_activity_ms": 200
+            }
+          ]
+        }
+      }
+    },
+    "PairAccepted": {
+      "PairAccepted": {
+        "session": {
+          "session_id": "sess-1",
+          "initiator_device_id": "agent-1",
+          "responder_device_id": "client-1",
+          "established_at_ms": 100,
+          "last_activity_ms": 200
+        }
+      }
+    },
+    "SessionClosed": {
+      "SessionClosed": { "session_id": "sess-1", "reason": "peer disconnected" }
+    },
+    "Handshake": {
+      "Handshake": {
+        "handshake": {
+          "session_id": "sess-1",
+          "sender_device_id": "client-1",
+          "sender_peer_role": "client",
+          "identity_public_key": [10, 11, 12],
+          "ephemeral_public_key": [13, 14, 15],
+          "binding_token": null,
+          "signature": [8, 8, 8, 8],
+          "sent_at_ms": 1100
+        }
+      }
+    },
+    "EncryptedPayload": {
+      "EncryptedPayload": {
+        "payload": {
+          "session_id": "sess-1",
+          "key_id": "psk:sess-1:initial",
+          "counter": 8,
+          "nonce": [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+          "ciphertext": [50, 51, 52, 53],
+          "aad_context": "usio-relay-e2ee-v1",
+          "sent_at_ms": 2100
+        }
+      }
+    },
+    "Status": {
+      "Status": {
+        "snapshot": {
+          "connected_devices": [],
+          "sessions": []
+        }
+      }
+    },
+    "Ack": "Ack",
+    "Error": {
+      "Error": { "message": "unexpected message" }
+    }
+  },
+  "data_messages": {
+    "CredentialUpdate": {
+      "CredentialUpdate": {
+        "credential": { "AccessCode20": "00001234567890123456" },
+        "observed_at_ms": 10,
+        "source_display_name": "Reader A"
+      }
+    },
+    "ReaderOnline": {
+      "ReaderOnline": {
+        "reader": {
+          "backend_name": "aime",
+          "device_id": "reader-0",
+          "display_name": "Reader 0"
+        },
+        "observed_at_ms": 10
+      }
+    },
+    "ReaderOffline": {
+      "ReaderOffline": {
+        "reader": {
+          "backend_name": "aime",
+          "device_id": "reader-0",
+          "display_name": "Reader 0"
+        },
+        "reason": "unplugged",
+        "observed_at_ms": 20
+      }
+    },
+    "BackendHeartbeat": {
+      "BackendHeartbeat": {
+        "backend_name": "aime",
+        "status": "Healthy",
+        "readers_online": 2,
+        "observed_at_ms": 30
+      }
+    },
+    "RekeyRequest": {
+      "RekeyRequest": {
+        "rekey_id": "rk-1",
+        "ephemeral_public_key": [4, 5, 6],
+        "requested_at_ms": 40
+      }
+    },
+    "RekeyResponse": {
+      "RekeyResponse": {
+        "rekey_id": "rk-1",
+        "ephemeral_public_key": [7, 8, 9],
+        "accepted_at_ms": 50
+      }
+    },
+    "ReaderRpcRequest": {
+      "ReaderRpcRequest": {
+        "request_id": "q-1",
+        "request": "GetAimeId"
+      }
+    },
+    "ReaderRpcResponse": {
+      "ReaderRpcResponse": {
+        "request_id": "q-1",
+        "response": { "AimeId": { "luid": [1, 2, 3, 4] } }
+      }
+    }
+  },
+  "contracts": {
+    "handshake_preimage": {
+      "_note": "Ed25519 signature preimage built by usio-agent relay_client and usio-webpeer: domain + 0x00 + session_id + 0x00 + sender_device_id + 0x00 + identity_public_key + 0x00 + ephemeral_public_key.",
+      "domain": "usio-relay-handshake-v1",
+      "session_id": "sess-1",
+      "sender_device_id": "agent-1",
+      "identity_public_key": [1, 2, 3],
+      "ephemeral_public_key": [4, 5, 6],
+      "preimage_hex": "7573696f2d72656c61792d68616e647368616b652d763100736573732d31006167656e742d310001020300040506"
+    },
+    "hkdf_session_info": {
+      "_note": "HKDF-SHA256 session info string used by PresharedCryptoProvider::create_session_key. lower/upper are the two device ids sorted ascending; key_context defaults to 'initial'. HKDF-Extract salt is the 32-byte preshared secret, IKM is empty, this string is the HKDF-Expand info; OKM length is 32 (AES-256 key). See usio-crypto/vectors/crypto_vectors.json for a concrete derivation.",
+      "format": "usio-relay-session-v1:{lower_device_id}:{upper_device_id}:{session_id}:{key_context}",
+      "example": "usio-relay-session-v1:device-a:device-b:session:test:initial"
+    }
+  }
+}

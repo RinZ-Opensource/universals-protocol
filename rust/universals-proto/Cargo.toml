@@ -1,0 +1,20 @@
+[package]
+name = "universals-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Universals relay, session, and capability-ticket wire types shared by Hub, Cloud, and Link."
+
+[features]
+# `framing` pulls in tokio and the async NDJSON write_frame/read_frame helpers.
+# It is off by default so a consumer that only needs the serde wire types does
+# not take a tokio dependency.
+default = []
+framing = ["dep:tokio"]
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, optional = true }

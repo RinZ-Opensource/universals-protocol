@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "domain_utf8": "universals-relay-ticket-v3\u0000",
+  "private_key_pkcs8_hex": "3051020101300506032b657004220420d2baa8cc3eab054f64d43c91b0caf1a87e5d9e885d80c88cfe09436803391ce78121006be8d9718f001f5fd8a34afbaf2d6a98e5745f70d9a641c94c7b92f64e64bbe4",
+  "public_key_b64u": "a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q",
+  "canonical_payload_utf8": "{\"audience\":\"urn:universals:relay\",\"authorization\":{\"id\":\"vg_vector\",\"kind\":\"viewer_grant\",\"version\":1},\"capabilities\":[\"inventory.read\",\"relay.connect\",\"relay.e2e.forward\"],\"confirmation\":{\"algorithm\":\"Ed25519\",\"public_key_b64u\":\"a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q\"},\"expires_at_ms\":1800000090000,\"issued_at_ms\":1800000000000,\"issuer\":\"urn:universals:cloud\",\"key_id\":\"relay-test-2026-07\",\"nonce\":\"EBESExQVFhcYGRobHB0eHw\",\"not_before_ms\":1799999995000,\"role\":\"client\",\"room_id\":\"rr_vector\",\"subject_peer_id\":\"lp_vector\",\"target\":{\"cabinet_id\":null,\"hub_id\":\"hub_vector\",\"kind\":\"hub\",\"reader_endpoint_id\":null},\"target_peer_id\":\"hp_vector\",\"ticket_id\":\"rtk_AAECAwQFBgcICQoLDA0ODw\",\"type\":\"universals.relay_capability\",\"version\":3}",
+  "token": "universals-rt3.eyJhdWRpZW5jZSI6InVybjp1bml2ZXJzYWxzOnJlbGF5IiwiYXV0aG9yaXphdGlvbiI6eyJpZCI6InZnX3ZlY3RvciIsImtpbmQiOiJ2aWV3ZXJfZ3JhbnQiLCJ2ZXJzaW9uIjoxfSwiY2FwYWJpbGl0aWVzIjpbImludmVudG9yeS5yZWFkIiwicmVsYXkuY29ubmVjdCIsInJlbGF5LmUyZS5mb3J3YXJkIl0sImNvbmZpcm1hdGlvbiI6eyJhbGdvcml0aG0iOiJFZDI1NTE5IiwicHVibGljX2tleV9iNjR1IjoiYS1qWmNZOEFIMV9ZbzByN3J5MXFtT1YwWDNEWnBrSEpUSHVTOWs1a3UtUSJ9LCJleHBpcmVzX2F0X21zIjoxODAwMDAwMDkwMDAwLCJpc3N1ZWRfYXRfbXMiOjE4MDAwMDAwMDAwMDAsImlzc3VlciI6InVybjp1bml2ZXJzYWxzOmNsb3VkIiwia2V5X2lkIjoicmVsYXktdGVzdC0yMDI2LTA3Iiwibm9uY2UiOiJFQkVTRXhRVkZoY1lHUm9iSEIwZUh3Iiwibm90X2JlZm9yZV9tcyI6MTc5OTk5OTk5NTAwMCwicm9sZSI6ImNsaWVudCIsInJvb21faWQiOiJycl92ZWN0b3IiLCJzdWJqZWN0X3BlZXJfaWQiOiJscF92ZWN0b3IiLCJ0YXJnZXQiOnsiY2FiaW5ldF9pZCI6bnVsbCwiaHViX2lkIjoiaHViX3ZlY3RvciIsImtpbmQiOiJodWIiLCJyZWFkZXJfZW5kcG9pbnRfaWQiOm51bGx9LCJ0YXJnZXRfcGVlcl9pZCI6ImhwX3ZlY3RvciIsInRpY2tldF9pZCI6InJ0a19BQUVDQXdRRkJnY0lDUW9MREEwT0R3IiwidHlwZSI6InVuaXZlcnNhbHMucmVsYXlfY2FwYWJpbGl0eSIsInZlcnNpb24iOjN9.6arknoocfNB0FbRqSJvtX10fHx4JzrCdhVu2s7Z6FMFRLc7JJ1FsIYw8ywwjtEqMVkQWzXncSOk-qmeEdWZDAA",
+  "claims": {
+    "type": "universals.relay_capability",
+    "version": 3,
+    "ticket_id": "rtk_AAECAwQFBgcICQoLDA0ODw",
+    "key_id": "relay-test-2026-07",
+    "issuer": "urn:universals:cloud",
+    "audience": "urn:universals:relay",
+    "subject_peer_id": "lp_vector",
+    "room_id": "rr_vector",
+    "role": "client",
+    "target_peer_id": "hp_vector",
+    "capabilities": [
+      "inventory.read",
+      "relay.connect",
+      "relay.e2e.forward"
+    ],
+    "target": {
+      "kind": "hub",
+      "hub_id": "hub_vector",
+      "cabinet_id": null,
+      "reader_endpoint_id": null
+    },
+    "authorization": {
+      "kind": "viewer_grant",
+      "id": "vg_vector",
+      "version": 1
+    },
+    "issued_at_ms": 1800000000000,
+    "not_before_ms": 1799999995000,
+    "expires_at_ms": 1800000090000,
+    "nonce": "EBESExQVFhcYGRobHB0eHw",
+    "confirmation": {
+      "algorithm": "Ed25519",
+      "public_key_b64u": "a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q"
+    }
+  }
+}

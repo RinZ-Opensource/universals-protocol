@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "aes_256_gcm": {
+    "key": "2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a",
+    "nonce": "000102030405060708090a0b",
+    "plaintext_utf8": "universals-link",
+    "aad_utf8": "usio-relay-e2ee-v1",
+    "ciphertext": "39433d3ef951505ff2402b87bbd2ee8380b7ddb7a77abeb0bd72504a425807"
+  },
+  "hkdf_sha256": {
+    "info_format": "usio-relay-session-v1:{lower_device_id}:{upper_device_id}:{session_id}:{key_context}",
+    "_note": "HKDF-Extract salt is the 32-byte preshared secret; IKM is empty; the session context is the HKDF-Expand info. OKM length is 32 (AES-256 key).",
+    "salt": "1111111111111111111111111111111111111111111111111111111111111111",
+    "ikm": "",
+    "info": "usio-relay-session-v1:device-a:device-b:session:test:initial",
+    "okm": "7de8f874e67e515fad56a8881da274eb4573e7dfd1608d7e6700884fc50949e1"
+  },
+  "ed25519": {
+    "pkcs8": "3051020101300506032b657004220420d2baa8cc3eab054f64d43c91b0caf1a87e5d9e885d80c88cfe09436803391ce78121006be8d9718f001f5fd8a34afbaf2d6a98e5745f70d9a641c94c7b92f64e64bbe4",
+    "public_key": "6be8d9718f001f5fd8a34afbaf2d6a98e5745f70d9a641c94c7b92f64e64bbe4",
+    "message_utf8": "usio-relay conformance message",
+    "signature": "127d6f992a2d3bbb99d1748fe80d6cd06b3de5e8cb90e3fd8f040ebb77049d530afafee125cdc54f4099b21373fd18580cb07de1868715b84ccab360ecd2e00b"
+  },
+  "handshake_preimage": {
+    "domain": "usio-relay-handshake-v1",
+    "session_id": "sess-1",
+    "sender_device_id": "agent-1",
+    "identity_public_key": [1,2,3],
+    "ephemeral_public_key": [4,5,6],
+    "preimage": "7573696f2d72656c61792d68616e647368616b652d763100736573732d31006167656e742d310001020300040506"
+  }
+}

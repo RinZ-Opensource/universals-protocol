@@ -1,0 +1,15 @@
+[package]
+name = "universals-crypto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Universals session cryptography: identity, handshake signing, X25519 agreement, and sealed messages."
+
+[dependencies]
+anyhow.workspace = true
+ring.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
