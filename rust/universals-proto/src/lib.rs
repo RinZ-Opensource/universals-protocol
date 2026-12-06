@@ -206,9 +206,14 @@ pub const RELAY_CAPABILITY_TICKET_V3_ISSUER: &str = "urn:universals:cloud";
 pub const RELAY_CAPABILITY_TICKET_V3_AUDIENCE: &str = "urn:universals:relay";
 pub const RELAY_SESSION_ADMISSION_SCHEMA_V1: u8 = 1;
 pub const RELAY_CUSTOMER_TAP_PRESENT_CAPABILITY: &str = "customer.tap.present";
+/// Repeatable card presentation by an Owner on their own Hub. Only a
+/// `relationship` authorization may carry it.
+pub const RELAY_OWNER_TAP_PRESENT_CAPABILITY: &str = "owner.tap.present";
+/// Sorted by byte order: validation binary-searches it.
 pub const RELAY_CAPABILITY_TICKET_V3_B1_CAPABILITIES: &[&str] = &[
     "customer.tap.present",
     "inventory.read",
+    "owner.tap.present",
     "relay.connect",
     "relay.e2e.forward",
     "relay.offer.publish",
@@ -900,9 +905,26 @@ impl RelaySessionAdmissionV1 {
                     ));
                 }
             }
-            RelayCapabilityTicketAuthorizationKindV3::ViewerGrant => {}
-            RelayCapabilityTicketAuthorizationKindV3::HubAgent
-            | RelayCapabilityTicketAuthorizationKindV3::Relationship => {}
+            RelayCapabilityTicketAuthorizationKindV3::Relationship => {
+                if self
+                    .capabilities
+                    .iter()
+                    .any(|capability| capability == RELAY_OWNER_TAP_PRESENT_CAPABILITY)
+                {
+                    if self.binding_id.is_some() {
+                        return Err(anyhow!(
+                            "owner relationship admission must not carry a binding_id"
+                        ));
+                    }
+                    if self.peer_confirmation_public_key_b64u.is_none() {
+                        return Err(anyhow!(
+                            "owner relationship admission requires a peer confirmation public key"
+                        ));
+                    }
+                }
+            }
+            RelayCapabilityTicketAuthorizationKindV3::ViewerGrant
+            | RelayCapabilityTicketAuthorizationKindV3::HubAgent => {}
         }
 
         Ok(())
@@ -1062,9 +1084,18 @@ fn relay_session_authorization_capabilities(
             "relay.offer.publish",
             "relay.session.accept",
         ],
-        RelayCapabilityTicketAuthorizationKindV3::ViewerGrant
-        | RelayCapabilityTicketAuthorizationKindV3::Relationship => &[
+        RelayCapabilityTicketAuthorizationKindV3::ViewerGrant => &[
             "inventory.read",
+            "relay.connect",
+            "relay.e2e.forward",
+            "relay.session.initiate",
+            "telemetry.read",
+        ],
+        // An Owner: the Viewer read set plus repeatable presentation on the
+        // Owner's own Hub. Never configuration writes or Customer taps.
+        RelayCapabilityTicketAuthorizationKindV3::Relationship => &[
+            "inventory.read",
+            "owner.tap.present",
             "relay.connect",
             "relay.e2e.forward",
             "relay.session.initiate",
@@ -1603,6 +1634,99 @@ mod tests {
             .unwrap_err()
             .to_string()
             .contains("customer.tap.present"));
+    }
+
+    #[test]
+    fn b1_capabilities_stay_sorted_and_unique_for_binary_search() {
+        assert!(RELAY_CAPABILITY_TICKET_V3_B1_CAPABILITIES
+            .windows(2)
+            .all(|pair| pair[0] < pair[1]));
+        assert!(RELAY_CAPABILITY_TICKET_V3_B1_CAPABILITIES
+            .binary_search(&RELAY_OWNER_TAP_PRESENT_CAPABILITY)
+            .is_ok());
+    }
+
+    fn owner_admission() -> RelaySessionAdmissionV1 {
+        let mut admission = hub_scoped_admission(
+            RelayCapabilityTicketAuthorizationKindV3::Relationship,
+            opaque_id("rel_", 'O'),
+            &[
+                "owner.tap.present",
+                "relay.connect",
+                "relay.e2e.forward",
+                "relay.session.initiate",
+            ],
+        );
+        admission.peer_confirmation_public_key_b64u =
+            customer_session_admission().peer_confirmation_public_key_b64u;
+        admission
+    }
+
+    #[test]
+    fn owner_relationship_admission_carries_owner_tap_with_a_key_and_no_binding() {
+        owner_admission()
+            .validate()
+            .expect("owner relationship admission should pass");
+
+        let mut missing_key = owner_admission();
+        missing_key.peer_confirmation_public_key_b64u = None;
+        assert!(missing_key
+            .validate()
+            .unwrap_err()
+            .to_string()
+            .contains("peer confirmation public key"));
+
+        let mut with_binding = owner_admission();
+        with_binding.binding_id = Some(opaque_id("bo_", 'B'));
+        assert!(with_binding
+            .validate()
+            .unwrap_err()
+            .to_string()
+            .contains("binding_id"));
+
+        // A read-only relationship admission still needs no key.
+        hub_scoped_admission(
+            RelayCapabilityTicketAuthorizationKindV3::Relationship,
+            opaque_id("rel_", 'R'),
+            &["inventory.read", "relay.connect"],
+        )
+        .validate()
+        .expect("read-only relationship admission should pass");
+    }
+
+    #[test]
+    fn only_a_relationship_may_carry_owner_tap_and_it_never_carries_customer_tap() {
+        let mut customer_tap = owner_admission();
+        customer_tap.capabilities = vec![
+            "customer.tap.present".to_string(),
+            "relay.connect".to_string(),
+        ];
+        assert!(customer_tap
+            .validate()
+            .unwrap_err()
+            .to_string()
+            .contains("forbidden for its authorization kind"));
+
+        let mut viewer = owner_admission();
+        viewer.authorization.kind = RelayCapabilityTicketAuthorizationKindV3::ViewerGrant;
+        viewer.authorization.id = "1".repeat(32);
+        assert!(viewer
+            .validate()
+            .unwrap_err()
+            .to_string()
+            .contains("forbidden for its authorization kind"));
+
+        let mut customer = customer_session_admission();
+        customer.capabilities = vec![
+            "customer.tap.present".to_string(),
+            "owner.tap.present".to_string(),
+            "relay.connect".to_string(),
+        ];
+        assert!(customer
+            .validate()
+            .unwrap_err()
+            .to_string()
+            .contains("forbidden for its authorization kind"));
     }
 
     #[test]
