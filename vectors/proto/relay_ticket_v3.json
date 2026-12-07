@@ -40,5 +40,1166 @@
       "algorithm": "Ed25519",
       "public_key_b64u": "a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q"
     }
+  },
+  "ws_admission": {
+    "proof_domain_utf8": "universals-relay-ws-proof-v1",
+    "proof_header_name": "X-Universals-Relay-Proof",
+    "proof_header_prefix": "v1.",
+    "authorization_header_prefix": "RelayTicket ",
+    "websocket_path": "/link/v1/relay",
+    "keyring": [
+      {
+        "issuer": "urn:universals:cloud",
+        "key_id": "relay-test-2026-07",
+        "public_key_b64u": "a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q",
+        "status": "active"
+      }
+    ],
+    "keys": {
+      "issuer": {
+        "seed_hex": "d2baa8cc3eab054f64d43c91b0caf1a87e5d9e885d80c88cfe09436803391ce7",
+        "private_key_pkcs8_hex": "3051020101300506032b657004220420d2baa8cc3eab054f64d43c91b0caf1a87e5d9e885d80c88cfe09436803391ce78121006be8d9718f001f5fd8a34afbaf2d6a98e5745f70d9a641c94c7b92f64e64bbe4",
+        "public_key_b64u": "a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q"
+      },
+      "agent": {
+        "seed_hex": "d2baa8cc3eab054f64d43c91b0caf1a87e5d9e885d80c88cfe09436803391ce7",
+        "private_key_pkcs8_hex": "3051020101300506032b657004220420d2baa8cc3eab054f64d43c91b0caf1a87e5d9e885d80c88cfe09436803391ce78121006be8d9718f001f5fd8a34afbaf2d6a98e5745f70d9a641c94c7b92f64e64bbe4",
+        "public_key_b64u": "a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q"
+      },
+      "client": {
+        "seed_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "private_key_pkcs8_hex": "3051020101300506032b657004220420404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f8121002543b92ff1095511476adc8369db6ddc933665a11978dda1404ee1066ca9559d",
+        "public_key_b64u": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+      }
+    },
+    "tickets": {
+      "agent": {
+        "claims": {
+          "type": "universals.relay_capability",
+          "version": 3,
+          "ticket_id": "rtk_AAECAwQFBgcICQoLDA0ODw",
+          "key_id": "relay-test-2026-07",
+          "issuer": "urn:universals:cloud",
+          "audience": "urn:universals:relay",
+          "subject_peer_id": "hp_00000000000000000000000000000000",
+          "room_id": "rr_AAECAwQFBgcICQoLDA0ODw",
+          "role": "agent",
+          "target_peer_id": null,
+          "capabilities": [
+            "relay.connect",
+            "relay.e2e.forward",
+            "relay.offer.publish",
+            "relay.session.accept"
+          ],
+          "target": {
+            "kind": "hub",
+            "hub_id": "hub_AAECAwQFBgcICQoLDA0ODw",
+            "cabinet_id": null,
+            "reader_endpoint_id": null
+          },
+          "authorization": {
+            "kind": "hub_agent",
+            "id": "hp_00000000000000000000000000000000",
+            "version": 1
+          },
+          "issued_at_ms": 1800000000000,
+          "not_before_ms": 1799999995000,
+          "expires_at_ms": 1800000090000,
+          "nonce": "EBESExQVFhcYGRobHB0eHw",
+          "confirmation": {
+            "algorithm": "Ed25519",
+            "public_key_b64u": "a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q"
+          }
+        },
+        "canonical_payload_utf8": "{\"audience\":\"urn:universals:relay\",\"authorization\":{\"id\":\"hp_00000000000000000000000000000000\",\"kind\":\"hub_agent\",\"version\":1},\"capabilities\":[\"relay.connect\",\"relay.e2e.forward\",\"relay.offer.publish\",\"relay.session.accept\"],\"confirmation\":{\"algorithm\":\"Ed25519\",\"public_key_b64u\":\"a-jZcY8AH1_Yo0r7ry1qmOV0X3DZpkHJTHuS9k5ku-Q\"},\"expires_at_ms\":1800000090000,\"issued_at_ms\":1800000000000,\"issuer\":\"urn:universals:cloud\",\"key_id\":\"relay-test-2026-07\",\"nonce\":\"EBESExQVFhcYGRobHB0eHw\",\"not_before_ms\":1799999995000,\"role\":\"agent\",\"room_id\":\"rr_AAECAwQFBgcICQoLDA0ODw\",\"subject_peer_id\":\"hp_00000000000000000000000000000000\",\"target\":{\"cabinet_id\":null,\"hub_id\":\"hub_AAECAwQFBgcICQoLDA0ODw\",\"kind\":\"hub\",\"reader_endpoint_id\":null},\"target_peer_id\":null,\"ticket_id\":\"rtk_AAECAwQFBgcICQoLDA0ODw\",\"type\":\"universals.relay_capability\",\"version\":3}",
+        "token": "universals-rt3.eyJhdWRpZW5jZSI6InVybjp1bml2ZXJzYWxzOnJlbGF5IiwiYXV0aG9yaXphdGlvbiI6eyJpZCI6ImhwXzAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwia2luZCI6Imh1Yl9hZ2VudCIsInZlcnNpb24iOjF9LCJjYXBhYmlsaXRpZXMiOlsicmVsYXkuY29ubmVjdCIsInJlbGF5LmUyZS5mb3J3YXJkIiwicmVsYXkub2ZmZXIucHVibGlzaCIsInJlbGF5LnNlc3Npb24uYWNjZXB0Il0sImNvbmZpcm1hdGlvbiI6eyJhbGdvcml0aG0iOiJFZDI1NTE5IiwicHVibGljX2tleV9iNjR1IjoiYS1qWmNZOEFIMV9ZbzByN3J5MXFtT1YwWDNEWnBrSEpUSHVTOWs1a3UtUSJ9LCJleHBpcmVzX2F0X21zIjoxODAwMDAwMDkwMDAwLCJpc3N1ZWRfYXRfbXMiOjE4MDAwMDAwMDAwMDAsImlzc3VlciI6InVybjp1bml2ZXJzYWxzOmNsb3VkIiwia2V5X2lkIjoicmVsYXktdGVzdC0yMDI2LTA3Iiwibm9uY2UiOiJFQkVTRXhRVkZoY1lHUm9iSEIwZUh3Iiwibm90X2JlZm9yZV9tcyI6MTc5OTk5OTk5NTAwMCwicm9sZSI6ImFnZW50Iiwicm9vbV9pZCI6InJyX0FBRUNBd1FGQmdjSUNRb0xEQTBPRHciLCJzdWJqZWN0X3BlZXJfaWQiOiJocF8wMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsInRhcmdldCI6eyJjYWJpbmV0X2lkIjpudWxsLCJodWJfaWQiOiJodWJfQUFFQ0F3UUZCZ2NJQ1FvTERBME9EdyIsImtpbmQiOiJodWIiLCJyZWFkZXJfZW5kcG9pbnRfaWQiOm51bGx9LCJ0YXJnZXRfcGVlcl9pZCI6bnVsbCwidGlja2V0X2lkIjoicnRrX0FBRUNBd1FGQmdjSUNRb0xEQTBPRHciLCJ0eXBlIjoidW5pdmVyc2Fscy5yZWxheV9jYXBhYmlsaXR5IiwidmVyc2lvbiI6M30.Loi-OJhbS0O_zKgdWUSeqk5qV9I6h0MzoAoltC3COuQy2if3Kbc3kom5c6fGyW_iNApOoZILuQ85jasO5XzBCA",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=hp_00000000000000000000000000000000&role=agent",
+        "proof_signing_key": "agent",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_AAECAwQFBgcICQoLDA0ODw\nEBESExQVFhcYGRobHB0eHw\nrr_AAECAwQFBgcICQoLDA0ODw\nhp_00000000000000000000000000000000\nagent",
+        "proof_input_hex": "756e6976657273616c732d72656c61792d77732d70726f6f662d76310a72746b5f41414543417751464267634943516f4c4441304f44770a45424553457851564668635947526f624842306548770a72725f41414543417751464267634943516f4c4441304f44770a68705f30303030303030303030303030303030303030303030303030303030303030300a6167656e74",
+        "proof_header": "v1.qlnsf_062Mu3xUQZouK5moTOLx_VQCFVjTDmazpAp_tcg4QpHNGss2iDtKNVO0VG1QKSTkPtsbcGE9XJJVIVDg",
+        "hello": {
+          "Hello": {
+            "device_id": "hp_00000000000000000000000000000000",
+            "display_name": "Universals Hub",
+            "peer_role": "agent",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": null
+          }
+        }
+      },
+      "client": {
+        "claims": {
+          "type": "universals.relay_capability",
+          "version": 3,
+          "ticket_id": "rtk_ICEiIyQlJicoKSorLC0uLw",
+          "key_id": "relay-test-2026-07",
+          "issuer": "urn:universals:cloud",
+          "audience": "urn:universals:relay",
+          "subject_peer_id": "lp_00000000000000000000000000000001",
+          "room_id": "rr_AAECAwQFBgcICQoLDA0ODw",
+          "role": "client",
+          "target_peer_id": "hp_00000000000000000000000000000000",
+          "capabilities": [
+            "inventory.read",
+            "relay.connect",
+            "relay.e2e.forward",
+            "relay.session.initiate",
+            "telemetry.read"
+          ],
+          "target": {
+            "kind": "hub",
+            "hub_id": "hub_AAECAwQFBgcICQoLDA0ODw",
+            "cabinet_id": null,
+            "reader_endpoint_id": null
+          },
+          "authorization": {
+            "kind": "viewer_grant",
+            "id": "000102030405060708090a0b0c0d0e0f",
+            "version": 1
+          },
+          "issued_at_ms": 1800000000000,
+          "not_before_ms": 1799999995000,
+          "expires_at_ms": 1800000090000,
+          "nonce": "MDEyMzQ1Njc4OTo7PD0-Pw",
+          "confirmation": {
+            "algorithm": "Ed25519",
+            "public_key_b64u": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+          }
+        },
+        "canonical_payload_utf8": "{\"audience\":\"urn:universals:relay\",\"authorization\":{\"id\":\"000102030405060708090a0b0c0d0e0f\",\"kind\":\"viewer_grant\",\"version\":1},\"capabilities\":[\"inventory.read\",\"relay.connect\",\"relay.e2e.forward\",\"relay.session.initiate\",\"telemetry.read\"],\"confirmation\":{\"algorithm\":\"Ed25519\",\"public_key_b64u\":\"JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0\"},\"expires_at_ms\":1800000090000,\"issued_at_ms\":1800000000000,\"issuer\":\"urn:universals:cloud\",\"key_id\":\"relay-test-2026-07\",\"nonce\":\"MDEyMzQ1Njc4OTo7PD0-Pw\",\"not_before_ms\":1799999995000,\"role\":\"client\",\"room_id\":\"rr_AAECAwQFBgcICQoLDA0ODw\",\"subject_peer_id\":\"lp_00000000000000000000000000000001\",\"target\":{\"cabinet_id\":null,\"hub_id\":\"hub_AAECAwQFBgcICQoLDA0ODw\",\"kind\":\"hub\",\"reader_endpoint_id\":null},\"target_peer_id\":\"hp_00000000000000000000000000000000\",\"ticket_id\":\"rtk_ICEiIyQlJicoKSorLC0uLw\",\"type\":\"universals.relay_capability\",\"version\":3}",
+        "token": "universals-rt3.eyJhdWRpZW5jZSI6InVybjp1bml2ZXJzYWxzOnJlbGF5IiwiYXV0aG9yaXphdGlvbiI6eyJpZCI6IjAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmIiwia2luZCI6InZpZXdlcl9ncmFudCIsInZlcnNpb24iOjF9LCJjYXBhYmlsaXRpZXMiOlsiaW52ZW50b3J5LnJlYWQiLCJyZWxheS5jb25uZWN0IiwicmVsYXkuZTJlLmZvcndhcmQiLCJyZWxheS5zZXNzaW9uLmluaXRpYXRlIiwidGVsZW1ldHJ5LnJlYWQiXSwiY29uZmlybWF0aW9uIjp7ImFsZ29yaXRobSI6IkVkMjU1MTkiLCJwdWJsaWNfa2V5X2I2NHUiOiJKVU81TF9FSlZSRkhhdHlEYWR0dDNKTTJaYUVaZU4yaFFFN2hCbXlwVlowIn0sImV4cGlyZXNfYXRfbXMiOjE4MDAwMDAwOTAwMDAsImlzc3VlZF9hdF9tcyI6MTgwMDAwMDAwMDAwMCwiaXNzdWVyIjoidXJuOnVuaXZlcnNhbHM6Y2xvdWQiLCJrZXlfaWQiOiJyZWxheS10ZXN0LTIwMjYtMDciLCJub25jZSI6Ik1ERXlNelExTmpjNE9UbzdQRDAtUHciLCJub3RfYmVmb3JlX21zIjoxNzk5OTk5OTk1MDAwLCJyb2xlIjoiY2xpZW50Iiwicm9vbV9pZCI6InJyX0FBRUNBd1FGQmdjSUNRb0xEQTBPRHciLCJzdWJqZWN0X3BlZXJfaWQiOiJscF8wMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMSIsInRhcmdldCI6eyJjYWJpbmV0X2lkIjpudWxsLCJodWJfaWQiOiJodWJfQUFFQ0F3UUZCZ2NJQ1FvTERBME9EdyIsImtpbmQiOiJodWIiLCJyZWFkZXJfZW5kcG9pbnRfaWQiOm51bGx9LCJ0YXJnZXRfcGVlcl9pZCI6ImhwXzAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwidGlja2V0X2lkIjoicnRrX0lDRWlJeVFsSmljb0tTb3JMQzB1THciLCJ0eXBlIjoidW5pdmVyc2Fscy5yZWxheV9jYXBhYmlsaXR5IiwidmVyc2lvbiI6M30.-_nwZA5QI-d_FvN0jvFQEt2_cgQzkxzOMggGbYQnNwAdbVYoZEpRRgRaEcTEJh_u-TUcdUlyzGJ-8hM2kCXJDA",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient",
+        "proof_input_hex": "756e6976657273616c732d72656c61792d77732d70726f6f662d76310a72746b5f494345694979516c4a69636f4b536f724c4330754c770a4d4445794d7a51314e6a63344f546f375044302d50770a72725f41414543417751464267634943516f4c4441304f44770a6c705f30303030303030303030303030303030303030303030303030303030303030310a636c69656e74",
+        "proof_header": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "hello": {
+          "Hello": {
+            "device_id": "lp_00000000000000000000000000000001",
+            "display_name": "Universals Link",
+            "peer_role": "client",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": "hp_00000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    "proof_cases": [
+      {
+        "name": "client_valid",
+        "description": "Link Viewer proof over its own ticket.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "accept",
+          "stage": null,
+          "reason": null,
+          "http_status": null
+        }
+      },
+      {
+        "name": "agent_valid",
+        "description": "Hub Agent proof over its own ticket; equals the Hub's pinned proof.",
+        "ticket": "agent",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=hp_00000000000000000000000000000000&role=agent",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1.qlnsf_062Mu3xUQZouK5moTOLx_VQCFVjTDmazpAp_tcg4QpHNGss2iDtKNVO0VG1QKSTkPtsbcGE9XJJVIVDg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "accept",
+          "stage": null,
+          "reason": null,
+          "http_status": null
+        }
+      },
+      {
+        "name": "client_valid_last_millisecond",
+        "description": "Accepted at expires_at_ms - 1.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000089999,
+        "expect": {
+          "verdict": "accept",
+          "stage": null,
+          "reason": null,
+          "http_status": null
+        }
+      },
+      {
+        "name": "expired_at_expiry",
+        "description": "A valid proof cannot rescue a ticket at expires_at_ms; the ticket stage fails first.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000090000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "ticket",
+          "reason": "invalid_ticket",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "expired_long_after",
+        "description": "A valid proof over a ticket that expired an hour ago.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800003690000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "ticket",
+          "reason": "invalid_ticket",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "expired_and_wrong_key",
+        "description": "Both the ticket and the proof are bad; the ticket is checked first.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "agent",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient",
+        "proof": "v1.IXbfAtwkJ3cSZXMqwEq1BOgB0zWRbiaOGdhmWTEcjm_i8RgYvUZ9RqjBRb-mONB5TJTTBRS9TUUDOA7zBEZFAg",
+        "at_ms": 1800000090000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "ticket",
+          "reason": "invalid_ticket",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "wrong_key_client_ticket",
+        "description": "Correct input signed by another peer's key (the agent's).",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "agent",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient",
+        "proof": "v1.IXbfAtwkJ3cSZXMqwEq1BOgB0zWRbiaOGdhmWTEcjm_i8RgYvUZ9RqjBRb-mONB5TJTTBRS9TUUDOA7zBEZFAg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "wrong_key_agent_ticket",
+        "description": "Correct agent input signed by the client's key.",
+        "ticket": "agent",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=hp_00000000000000000000000000000000&role=agent",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_AAECAwQFBgcICQoLDA0ODw\nEBESExQVFhcYGRobHB0eHw\nrr_AAECAwQFBgcICQoLDA0ODw\nhp_00000000000000000000000000000000\nagent",
+        "proof": "v1.ET0rhOEaKOJHZOUynNdZZvyDyxm4nPw3QgqC6g5tfFQazwv0l_XT7UzavrN8Jn1X0FfWmNOyCln7d0sY3EOUAw",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "proof_of_another_ticket",
+        "description": "The agent's valid proof presented with the client ticket.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1.qlnsf_062Mu3xUQZouK5moTOLx_VQCFVjTDmazpAp_tcg4QpHNGss2iDtKNVO0VG1QKSTkPtsbcGE9XJJVIVDg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "wrong_ticket_id",
+        "description": "Signed by the right key for a different ticket_id.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_8PHy8_T19vf4-fr7_P3-_w\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient",
+        "proof": "v1.j4Egyj5jBRUkUOPj1pnRarbdyWsE233mVGzT_thoNtf7TK1E1pDFg2GVcodLOIRke3PhSiSdcaMP1y5SWOBpDw",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "wrong_nonce",
+        "description": "Signed by the right key with a different nonce.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\n4OHi4-Tl5ufo6err7O3u7w\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient",
+        "proof": "v1.v87w9wkphPSOD9_MHvZCnsiq6rK5TFGjcbV-CO4NMpo6CPbSgvuFxIC3yPMeXs5tJbtlvW4svRUKBj-fSd2wAA",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "tampered_room_id",
+        "description": "Signed over a different room_id than the ticket's.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_EBESExQVFhcYGRobHB0eHw\nlp_00000000000000000000000000000001\nclient",
+        "proof": "v1.wIFfQ-gaNZkz4RSmvuRZHHclZkFB2s6hgV7Pvu61bSO7LfJ1mT9FyahG5IPxciQ6paolj8V5n0msewCeKX6JCg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "tampered_peer_id",
+        "description": "Signed over a different peer_id than the ticket's.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000002\nclient",
+        "proof": "v1.cpquU952lvXqkAAns4ZkMORGf6vE7iWih6eCCEQUh-5IyRoT2pegcLBCI2IZdEuHr2TO-laWDEcQwmo6tqrNBQ",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "tampered_role",
+        "description": "Signed over role=agent for a client ticket.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nagent",
+        "proof": "v1.WVSlIush4P7ZUzTp3n9Wh3gQ8cn8h5eerQXFN2jX6iGrBMeqnAP-2vIpEDh1fLTx0zNd4CDH_9fEeX8CZjnoCg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "trailing_lf",
+        "description": "The input has a trailing LF; the exact input has none.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient\n",
+        "proof": "v1.MUzMchPaclq_GwCZ-quDAmj58N9I3EHxcWIhFV3atd4lggUlcWNZurY0kcuewgT2BSBpX14eb0V7drTS0393Cg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "crlf_separators",
+        "description": "Lines joined by CRLF instead of LF.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ws-proof-v1\r\nrtk_ICEiIyQlJicoKSorLC0uLw\r\nMDEyMzQ1Njc4OTo7PD0-Pw\r\nrr_AAECAwQFBgcICQoLDA0ODw\r\nlp_00000000000000000000000000000001\r\nclient",
+        "proof": "v1.uZhrjWQigKPDTCdVvBJhIPur3wzc5P9FU4KD1JKLfVf_4NZI2OVGJOMwopBfcUS_dhwtkyB9_mfWCondPi92DQ",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "missing_domain_line",
+        "description": "Input without the universals-relay-ws-proof-v1 line.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "rtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient",
+        "proof": "v1.hM8cbfeXEc3PldKYfD6GjsEq18Pc4rFTcQZYl6QRKzuy1G4qiOXbxww6JIZVJ55d4lErmoLi_ZTQl0UCL-stCw",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "ticket_domain",
+        "description": "Input uses the ticket domain instead of the proof domain.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": "client",
+        "proof_input_utf8": "universals-relay-ticket-v3\nrtk_ICEiIyQlJicoKSorLC0uLw\nMDEyMzQ1Njc4OTo7PD0-Pw\nrr_AAECAwQFBgcICQoLDA0ODw\nlp_00000000000000000000000000000001\nclient",
+        "proof": "v1.PRnrBJhXnkS7JmgsXWEwyi4KJhE1bajhtXhKtLy9oHSZoqfKUKeE1bubGDb7OURuvKFkq4Esp9c7dzLfGwp2Dw",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_missing",
+        "description": "No X-Universals-Relay-Proof header.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": null,
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_empty",
+        "description": "An empty header value.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_without_version",
+        "description": "The bare signature without the v1. prefix.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "_X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_wrong_version",
+        "description": "A v2. prefix.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v2._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_uppercase_version",
+        "description": "A V1. prefix; the prefix is case-sensitive.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "V1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_extra_segment",
+        "description": "A third dot-separated segment.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg.x",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_padded",
+        "description": "Padded base64url.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg==",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_standard_alphabet",
+        "description": "Standard base64 alphabet (+ and /) instead of base64url.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1./X+GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga/oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3/ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_non_canonical_tail",
+        "description": "Same bytes to a lenient decoder, but a non-zero trailing bit; strict decoding rejects it.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dh",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_truncated",
+        "description": "A 63-byte signature.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_bit_flip",
+        "description": "The valid signature with one bit flipped.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._H-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "header_oversized",
+        "description": "A header longer than 256 characters.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "proof",
+          "reason": "invalid_proof",
+          "http_status": 401
+        }
+      }
+    ],
+    "query_cases": [
+      {
+        "name": "client_exact",
+        "description": "room_id, peer_id and role equal the claims.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "accept",
+          "stage": null,
+          "reason": null,
+          "http_status": null
+        }
+      },
+      {
+        "name": "client_reordered",
+        "description": "Field order does not matter.",
+        "ticket": "client",
+        "query": "role=client&peer_id=lp_00000000000000000000000000000001&room_id=rr_AAECAwQFBgcICQoLDA0ODw",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "accept",
+          "stage": null,
+          "reason": null,
+          "http_status": null
+        }
+      },
+      {
+        "name": "agent_exact",
+        "description": "The agent's query equals its claims.",
+        "ticket": "agent",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=hp_00000000000000000000000000000000&role=agent",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1.qlnsf_062Mu3xUQZouK5moTOLx_VQCFVjTDmazpAp_tcg4QpHNGss2iDtKNVO0VG1QKSTkPtsbcGE9XJJVIVDg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "accept",
+          "stage": null,
+          "reason": null,
+          "http_status": null
+        }
+      },
+      {
+        "name": "wrong_room_id",
+        "description": "A well-formed room_id that is not the ticket's.",
+        "ticket": "client",
+        "query": "room_id=rr_EBESExQVFhcYGRobHB0eHw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "ticket",
+          "reason": "invalid_ticket",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "wrong_peer_id",
+        "description": "A well-formed lp_ peer that is not the ticket subject.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000002&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "ticket",
+          "reason": "invalid_ticket",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "client_ticket_as_agent",
+        "description": "A client ticket presented with the agent's peer and role.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=hp_00000000000000000000000000000000&role=agent",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "ticket",
+          "reason": "invalid_ticket",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "agent_ticket_as_client",
+        "description": "An agent ticket presented with a client's peer and role.",
+        "ticket": "agent",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1.qlnsf_062Mu3xUQZouK5moTOLx_VQCFVjTDmazpAp_tcg4QpHNGss2iDtKNVO0VG1QKSTkPtsbcGE9XJJVIVDg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "ticket",
+          "reason": "invalid_ticket",
+          "http_status": 401
+        }
+      },
+      {
+        "name": "role_only_mismatch_client",
+        "description": "role=agent with an lp_ peer: the peer namespace must match the role, so the query is malformed.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=agent",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "role_only_mismatch_agent",
+        "description": "role=client with an hp_ peer.",
+        "ticket": "agent",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=hp_00000000000000000000000000000000&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1.qlnsf_062Mu3xUQZouK5moTOLx_VQCFVjTDmazpAp_tcg4QpHNGss2iDtKNVO0VG1QKSTkPtsbcGE9XJJVIVDg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "missing_role",
+        "description": "Only two routing fields.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "missing_room_id",
+        "description": "Only two routing fields.",
+        "ticket": "client",
+        "query": "peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "unknown_role",
+        "description": "role must be agent or client.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=viewer",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "extra_field",
+        "description": "A fourth query field.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client&machine=hub_AAECAwQFBgcICQoLDA0ODw",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "duplicate_room_id",
+        "description": "room_id given twice, once with the right value.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "legacy_machine_device",
+        "description": "The legacy machine/device/role query is never an alias.",
+        "ticket": "client",
+        "query": "machine=rr_AAECAwQFBgcICQoLDA0ODw&device=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "room_id_not_opaque",
+        "description": "room_id must be rr_ plus base64url of 16 bytes.",
+        "ticket": "client",
+        "query": "room_id=rr_vector&peer_id=lp_00000000000000000000000000000001&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "peer_id_uppercase_hex",
+        "description": "peer_id hex must be lowercase.",
+        "ticket": "client",
+        "query": "room_id=rr_AAECAwQFBgcICQoLDA0ODw&peer_id=lp_0000000000000000000000000000000A&role=client",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      },
+      {
+        "name": "empty_query",
+        "description": "No routing fields at all.",
+        "ticket": "client",
+        "query": "",
+        "proof_signing_key": null,
+        "proof_input_utf8": null,
+        "proof": "v1._X-GDHR79E69tq12skfiYzlT2pXahMkX7NigBGga_oxJkzD5lc8U7BD58YTzrehDYiOWDlLK3_ekdnOEWEQ7Dg",
+        "at_ms": 1800000000000,
+        "expect": {
+          "verdict": "reject",
+          "stage": "query",
+          "reason": "invalid_request",
+          "http_status": 400
+        }
+      }
+    ],
+    "hello_cases": [
+      {
+        "name": "client_matches",
+        "description": "device_id and peer_role equal the admitted peer_id and role.",
+        "ticket": "client",
+        "hello": {
+          "Hello": {
+            "device_id": "lp_00000000000000000000000000000001",
+            "display_name": "Universals Link",
+            "peer_role": "client",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": "hp_00000000000000000000000000000000"
+          }
+        },
+        "expect": {
+          "verdict": "accept",
+          "reason": null,
+          "close_code": null
+        }
+      },
+      {
+        "name": "agent_matches",
+        "description": "The Agent's Hello.",
+        "ticket": "agent",
+        "hello": {
+          "Hello": {
+            "device_id": "hp_00000000000000000000000000000000",
+            "display_name": "Universals Hub",
+            "peer_role": "agent",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": null
+          }
+        },
+        "expect": {
+          "verdict": "accept",
+          "reason": null,
+          "close_code": null
+        }
+      },
+      {
+        "name": "client_other_device_id",
+        "description": "Hello names a different lp_ peer.",
+        "ticket": "client",
+        "hello": {
+          "Hello": {
+            "device_id": "lp_00000000000000000000000000000002",
+            "display_name": "Universals Link",
+            "peer_role": "client",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": "hp_00000000000000000000000000000000"
+          }
+        },
+        "expect": {
+          "verdict": "reject",
+          "reason": "hello_device_id_mismatch",
+          "close_code": 1008
+        }
+      },
+      {
+        "name": "client_claims_target_peer",
+        "description": "Hello claims the target Agent's peer id.",
+        "ticket": "client",
+        "hello": {
+          "Hello": {
+            "device_id": "hp_00000000000000000000000000000000",
+            "display_name": "Universals Link",
+            "peer_role": "client",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": "hp_00000000000000000000000000000000"
+          }
+        },
+        "expect": {
+          "verdict": "reject",
+          "reason": "hello_device_id_mismatch",
+          "close_code": 1008
+        }
+      },
+      {
+        "name": "client_legacy_device_id",
+        "description": "A pre-RT3 Link device id is not the peer id.",
+        "ticket": "client",
+        "hello": {
+          "Hello": {
+            "device_id": "universals-link:00000000000000000000000000000001",
+            "display_name": "Universals Link",
+            "peer_role": "client",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": "hp_00000000000000000000000000000000"
+          }
+        },
+        "expect": {
+          "verdict": "reject",
+          "reason": "hello_device_id_mismatch",
+          "close_code": 1008
+        }
+      },
+      {
+        "name": "client_rewrites_role",
+        "description": "Hello cannot rewrite the role.",
+        "ticket": "client",
+        "hello": {
+          "Hello": {
+            "device_id": "lp_00000000000000000000000000000001",
+            "display_name": "Universals Link",
+            "peer_role": "agent",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": "hp_00000000000000000000000000000000"
+          }
+        },
+        "expect": {
+          "verdict": "reject",
+          "reason": "hello_peer_role_mismatch",
+          "close_code": 1008
+        }
+      },
+      {
+        "name": "agent_rewrites_role",
+        "description": "Hello cannot rewrite the role.",
+        "ticket": "agent",
+        "hello": {
+          "Hello": {
+            "device_id": "hp_00000000000000000000000000000000",
+            "display_name": "Universals Hub",
+            "peer_role": "client",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": null
+          }
+        },
+        "expect": {
+          "verdict": "reject",
+          "reason": "hello_peer_role_mismatch",
+          "close_code": 1008
+        }
+      },
+      {
+        "name": "client_both_mismatch",
+        "description": "device_id is checked before peer_role.",
+        "ticket": "client",
+        "hello": {
+          "Hello": {
+            "device_id": "lp_00000000000000000000000000000002",
+            "display_name": "Universals Link",
+            "peer_role": "agent",
+            "supported_versions": {
+              "min": {
+                "major": 1,
+                "minor": 0
+              },
+              "max": {
+                "major": 1,
+                "minor": 0
+              }
+            },
+            "preferred_peer_device_id": "hp_00000000000000000000000000000000"
+          }
+        },
+        "expect": {
+          "verdict": "reject",
+          "reason": "hello_device_id_mismatch",
+          "close_code": 1008
+        }
+      }
+    ]
   }
 }

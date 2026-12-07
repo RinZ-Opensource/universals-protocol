@@ -18,3 +18,8 @@ serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 tokio = { workspace = true, optional = true }
+
+[dev-dependencies]
+# Ed25519 for the ws_admission vector test; universals-crypto does not depend
+# on this crate, so there is no cycle.
+universals-crypto = { path = "../universals-crypto" }

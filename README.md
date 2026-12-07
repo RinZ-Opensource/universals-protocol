@@ -56,6 +56,69 @@ npm install github:RinZ-Opensource/universals-protocol
 A consumer that vendors its own copy instead has nothing enforcing agreement,
 and the copies drift silently the first time a vector changes.
 
+### RT3 WebSocket admission
+
+`relay_ticket_v3.json` also carries a `ws_admission` section, so the Hub, Link
+and Cloud check the WebSocket upgrade against the same bytes, not only the
+ticket token. The top-level keys of the file are unchanged.
+
+| Key | Contents |
+|---|---|
+| `keys` | Ed25519 keys as `seed_hex` (Link), PKCS#8 v2 `private_key_pkcs8_hex` (ring, WebCrypto) and `public_key_b64u`. `issuer` is the file's top-level ticket key; `agent` reuses it; `client` is separate. |
+| `keyring` | The one verification key a relay needs for these tickets. |
+| `tickets.agent`, `tickets.client` | A Hub Agent ticket and a Link Viewer ticket in one room, each with its `claims`, `canonical_payload_utf8`, `token`, upgrade `query`, the exact `proof_input_utf8` / `proof_input_hex`, the expected `X-Universals-Relay-Proof` value `proof_header`, and the matching `hello`. |
+| `proof_cases` | 30 upgrades that vary the proof header or the time. |
+| `query_cases` | 18 upgrades that vary the `room_id` / `peer_id` / `role` query. |
+| `hello_cases` | 8 `Hello` messages checked against the admitted identity. |
+
+The proof is `v1.` plus the unpadded base64url Ed25519 signature, by the
+ticket's confirmation key, over these lines joined by LF with no trailing LF:
+`universals-relay-ws-proof-v1`, `ticket_id`, `nonce`, `room_id`,
+`subject_peer_id`, `role`.
+
+Each upgrade case gives `ticket`, the raw `query` (no percent-encoding), the
+`proof` header (`null` when absent) and `at_ms`. When the header was made by
+signing, `proof_signing_key` and `proof_input_utf8` say how. `expect` is
+`accept`, or `reject` with the relay's wire `reason` and `http_status`. The
+verdict is the first stage that fails, in the relay's order:
+
+1. `query`: exactly `room_id`, `peer_id` and `role`, once each; `role` is
+   `agent` or `client`; `room_id` is `rr_` plus base64url of 16 bytes;
+   `peer_id` is `hp_` (agent) or `lp_` (client) plus 32 lowercase hex.
+   Failure is `invalid_request` / 400.
+2. The proof header must be present and at most 256 characters, else
+   `invalid_proof` / 401. This step is the Cloud relay's current order and
+   limit, not a contract rule: RELAY_AUTHORITY.md §6.2 puts the ticket first
+   and sets no length. No case depends on it, because no case combines a
+   missing or oversized header with a bad ticket.
+3. `ticket`: issuer signature, exact claims, `issued_at_ms <= at_ms <
+   expires_at_ms`, and query equal to the claims. Failure is `invalid_ticket` /
+   401, even when the proof is valid.
+4. `proof`: strict unpadded base64url (padding, the standard alphabet and
+   non-zero trailing bits are rejected), 64 bytes, verified with the
+   confirmation key. Failure is `invalid_proof` / 401.
+
+`accept` means these checks pass. Authority, replay and pairing checks come
+after and are not covered here.
+
+A Hello case is accepted when `device_id` equals the admitted `peer_id` and
+`peer_role` equals the admitted `role`, compared in that order. The relay has
+no wire code for a mismatch: it sends an `Error` and closes with 1008. The
+reasons `hello_device_id_mismatch` and `hello_peer_role_mismatch` are labels
+defined by these vectors.
+
+The section is generated, and the generator also checks it:
+
+```text
+node scripts/generate-relay-admission-vectors.mjs          # rewrite
+node scripts/generate-relay-admission-vectors.mjs --check  # fail if stale
+```
+
+`rust/universals-proto/tests/ws_admission_vectors.rs` checks every case with a
+reference verifier built on the crate's wire types and `universals-crypto`.
+The crate does not itself implement the proof, the ticket verifier, the query
+parser or the Hello check.
+
 ## Provenance
 
 Both crates were extracted from the `UniversalsIO` repository, which is being
@@ -82,6 +145,8 @@ gate.
 cd rust
 cargo fmt --all --check
 cargo test --workspace --all-features
+cd ..
+node scripts/generate-relay-admission-vectors.mjs --check
 ```
 
 ## License
